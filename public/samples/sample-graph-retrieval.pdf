@@ -1,0 +1,103 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Length 4645 >>
+stream
+BT /F2 17 Tf 50 760 Td (Graph-Augmented Retrieval for Scientific Question Answering) Tj ET
+BT /F1 11 Tf 50 725.35 Td (Elena Marsh, Tobias Reiner, and Priya Venkatesan \(fictional authors\)) Tj ET
+BT /F1 10 Tf 50 705.4 Td (Proceedings of the Fictional Conference on Information Retrieval \(FCIR 2023\), pages 112-124.) Tj ET
+BT /F1 9 Tf 50 676.9 Td (NOTE: This is a fictional sample paper generated solely for demonstrating the LitMatrix literature-matrix tool. All authors,) Tj ET
+BT /F1 9 Tf 50 663.85 Td (venues, datasets and numbers below are invented and must not be cited.) Tj ET
+BT /F2 13 Tf 50 636.8000000000001 Td (Abstract) Tj ET
+BT /F1 11 Tf 50 611.95 Td (Scientific question answering requires evidence that spans multiple papers, yet dense retrievers rank) Tj ET
+BT /F1 11 Tf 50 596 Td (passages independently and often miss connective evidence. We propose GraphRAG-S, a retrieval) Tj ET
+BT /F1 11 Tf 50 580.05 Td (framework that builds a citation-aware concept graph over a corpus of 48,000 open-access papers and) Tj ET
+BT /F1 11 Tf 50 564.0999999999999 Td (expands the initial dense-retrieval candidate set along graph edges. A lightweight reranker then) Tj ET
+BT /F1 11 Tf 50 548.1499999999999 Td (scores passages jointly with their graph neighborhoods. On the invented SciQA-Bench benchmark,) Tj ET
+BT /F1 11 Tf 50 532.1999999999998 Td (GraphRAG-S improves answer exact-match from 41.2 to 49.7 over a strong dense-retrieval baseline, with) Tj ET
+BT /F1 11 Tf 50 516.2499999999998 Td (the largest gains on multi-hop questions \(31.5 to 44.8\). Ablations show that citation edges) Tj ET
+BT /F1 11 Tf 50 500.2999999999998 Td (contribute more than co-mention edges, and that two expansion hops are sufficient. We release the) Tj ET
+BT /F1 11 Tf 50 484.3499999999998 Td (benchmark construction pipeline and discuss failure cases where graph expansion introduces topically) Tj ET
+BT /F1 11 Tf 50 468.3999999999998 Td (related but causally irrelevant evidence.) Tj ET
+BT /F2 13 Tf 50 440.4499999999998 Td (1. Introduction) Tj ET
+BT /F1 11 Tf 50 415.5999999999998 Td (Researchers routinely ask questions whose answers are distributed across several publications: which) Tj ET
+BT /F1 11 Tf 50 399.6499999999998 Td (methods were compared, on which datasets, and with what outcomes. Standard retrieval-augmented) Tj ET
+BT /F1 11 Tf 50 383.6999999999998 Td (pipelines embed each passage in isolation, so a passage that only makes sense together with a cited) Tj ET
+BT /F1 11 Tf 50 367.74999999999983 Td (companion passage is ranked low. Prior work on graph-based retrieval focused on entity graphs inside) Tj ET
+BT /F1 11 Tf 50 351.79999999999984 Td (a single document. Our setting differs in two ways. First, the graph spans the whole corpus, with) Tj ET
+BT /F1 11 Tf 50 335.84999999999985 Td (nodes for papers and extracted scientific concepts. Second, the question itself mentions concepts) Tj ET
+BT /F1 11 Tf 50 319.89999999999986 Td (rather than entities, so we align question terms to concept nodes with a contrastive encoder before) Tj ET
+BT /F1 11 Tf 50 303.9499999999999 Td (expansion.) Tj ET
+BT /F2 13 Tf 50 275.9999999999999 Td (2. Method) Tj ET
+BT /F1 11 Tf 50 251.14999999999986 Td (GraphRAG-S has three stages. \(1\) Graph construction: we parse references and section headings,) Tj ET
+BT /F1 11 Tf 50 235.19999999999987 Td (extract candidate concepts with a sequence tagger, and connect papers through citation edges and) Tj ET
+BT /F1 11 Tf 50 219.2499999999999 Td (shared-concept edges. \(2\) Seeded expansion: the top 50 passages from a bi-encoder retriever seed the) Tj ET
+BT /F1 11 Tf 50 203.2999999999999 Td (graph; we expand two hops with edge-type-specific decay factors of 0.6 for citation edges and 0.35) Tj ET
+BT /F1 11 Tf 50 187.3499999999999 Td (for co-mention edges. \(3\) Joint reranking: a cross-encoder scores each candidate together with up to) Tj ET
+BT /F1 11 Tf 50 171.39999999999992 Td (three neighborhood passages, using a budget of 512 tokens per group. The reranker is trained with) Tj ET
+BT /F1 11 Tf 50 155.44999999999993 Td (listwise supervision derived from answer-support annotations.) Tj ET
+BT /F2 13 Tf 50 127.49999999999994 Td (3. Experimental Setup) Tj ET
+BT /F1 11 Tf 50 102.64999999999995 Td (We evaluate on SciQA-Bench, an invented benchmark of 3,200 questions written by graduate students) Tj ET
+BT /F1 11 Tf 50 86.69999999999995 Td (over the fictional corpus, split into single-hop \(60 percent\) and multi-hop \(40 percent\) subsets.) Tj ET
+BT /F1 11 Tf 50 70.74999999999994 Td (Metrics are answer exact-match \(EM\), supporting-passage recall at 10 \(R@10\), and mean latency per) Tj ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 7 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Length 2535 >>
+stream
+BT /F1 11 Tf 50 760 Td (question. Baselines include BM25, a dense bi-encoder, and a hypothetical prior graph method,) Tj ET
+BT /F1 11 Tf 50 744.05 Td (DocGraph. All systems retrieve from the same 2.1 million passage index. Each configuration is run) Tj ET
+BT /F1 11 Tf 50 728.0999999999999 Td (three times; we report the mean.) Tj ET
+BT /F2 13 Tf 50 700.1499999999999 Td (4. Results) Tj ET
+BT /F1 11 Tf 50 675.2999999999998 Td (GraphRAG-S reaches 49.7 EM overall versus 41.2 for the dense baseline and 44.1 for DocGraph. On) Tj ET
+BT /F1 11 Tf 50 659.3499999999998 Td (multi-hop questions the improvement is larger: 44.8 versus 31.5. Supporting-passage recall rises from) Tj ET
+BT /F1 11 Tf 50 643.3999999999997 Td (58.3 to 71.9 R@10. Latency increases from 210 ms to 340 ms per question, dominated by joint) Tj ET
+BT /F1 11 Tf 50 627.4499999999997 Td (reranking. Removing citation edges drops EM by 4.9 points, while removing co-mention edges costs 1.6) Tj ET
+BT /F1 11 Tf 50 611.4999999999997 Td (points, indicating that explicit citation structure carries most of the useful signal. A third) Tj ET
+BT /F1 11 Tf 50 595.5499999999996 Td (expansion hop adds 0.2 EM but 120 ms latency, so we keep two hops.) Tj ET
+BT /F2 13 Tf 50 567.5999999999996 Td (5. Limitations) Tj ET
+BT /F1 11 Tf 50 542.7499999999995 Td (Graph expansion can surface topically related but causally irrelevant evidence, which occasionally) Tj ET
+BT /F1 11 Tf 50 526.7999999999995 Td (misleads the reader model; in our error analysis this accounts for 23 percent of remaining failures.) Tj ET
+BT /F1 11 Tf 50 510.8499999999995 Td (The concept tagger was trained on computer-science abstracts and transfers unevenly to biomedicine.) Tj ET
+BT /F1 11 Tf 50 494.8999999999995 Td (Finally, the benchmark answers were verified by only two annotators per question, and the reported) Tj ET
+BT /F1 11 Tf 50 478.94999999999953 Td (numbers should be treated as illustrative because the entire study is fictional.) Tj ET
+BT /F2 13 Tf 50 450.99999999999955 Td (6. Conclusion) Tj ET
+BT /F1 11 Tf 50 426.1499999999995 Td (Citation-aware graph expansion is a cheap and effective complement to dense retrieval for scientific) Tj ET
+BT /F1 11 Tf 50 410.19999999999953 Td (question answering. Future work should learn edge decay factors per question type and integrate) Tj ET
+BT /F1 11 Tf 50 394.24999999999955 Td (extraction of comparative claims, so that retrieval can target the exact axis of comparison a) Tj ET
+BT /F1 11 Tf 50 378.29999999999956 Td (researcher asks about.) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 7 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R] /Count 2 >>
+endobj
+8 0 obj
+<< /Type /Catalog /Pages 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000154 00000 n 
+0000004851 00000 n 
+0000004987 00000 n 
+0000007574 00000 n 
+0000007710 00000 n 
+0000007773 00000 n 
+trailer
+<< /Size 9 /Root 8 0 R >>
+startxref
+7822
+%%EOF

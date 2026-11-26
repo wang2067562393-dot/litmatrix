@@ -1,0 +1,98 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Length 4281 >>
+stream
+BT /F2 17 Tf 50 760 Td (Contrastive Pretraining for Low-Resource Protein Function) Tj ET
+BT /F2 17 Tf 50 735.35 Td (Prediction) Tj ET
+BT /F1 11 Tf 50 700.7 Td (Sofia Lindqvist, Daniel Okafor, and Mei-Ling Chen \(fictional authors\)) Tj ET
+BT /F1 10 Tf 50 680.75 Td (Journal of Imaginary Computational Biology, 18\(4\), 2024, pages 233-251.) Tj ET
+BT /F1 9 Tf 50 652.25 Td (NOTE: This is a fictional sample paper generated solely for demonstrating the LitMatrix literature-matrix tool. All authors,) Tj ET
+BT /F1 9 Tf 50 639.2 Td (venues, datasets and numbers below are invented and must not be cited.) Tj ET
+BT /F2 13 Tf 50 612.1500000000001 Td (Abstract) Tj ET
+BT /F1 11 Tf 50 587.3000000000001 Td (Predicting protein function for under-studied families is difficult because supervised models need) Tj ET
+BT /F1 11 Tf 50 571.35 Td (many labeled homologs. We introduce ConFunc, a contrastive pretraining scheme that treats sequence) Tj ET
+BT /F1 11 Tf 50 555.4 Td (neighborhoods from unlabeled metagenomic clusters as positive pairs and structurally dissimilar) Tj ET
+BT /F1 11 Tf 50 539.4499999999999 Td (proteins as negatives. ConFunc pretrains a 150M-parameter encoder on 12 million unlabeled sequences,) Tj ET
+BT /F1 11 Tf 50 523.4999999999999 Td (then fine-tunes with as few as 20 labeled examples per function. On the invented LowGO benchmark) Tj ET
+BT /F1 11 Tf 50 507.5499999999999 Td (covering 214 rare Gene Ontology terms, ConFunc raises mean F1 from 0.38 to 0.52 over supervised-only) Tj ET
+BT /F1 11 Tf 50 491.5999999999999 Td (training and outperforms a masked-language-model pretraining baseline by 0.06 F1. Gains concentrate) Tj ET
+BT /F1 11 Tf 50 475.6499999999999 Td (on terms with fewer than 50 known annotations, suggesting that neighborhood contrast is an effective) Tj ET
+BT /F1 11 Tf 50 459.69999999999993 Td (inductive bias when labels are scarce.) Tj ET
+BT /F2 13 Tf 50 431.74999999999994 Td (1. Introduction) Tj ET
+BT /F1 11 Tf 50 406.8999999999999 Td (More than a third of sequenced protein families have no experimentally characterized member. Homology) Tj ET
+BT /F1 11 Tf 50 390.94999999999993 Td (transfer fails when the nearest annotated relative shares less than 30 percent identity.) Tj ET
+BT /F1 11 Tf 50 374.99999999999994 Td (Language-model pretraining captures general sequence statistics but is agnostic to the functional) Tj ET
+BT /F1 11 Tf 50 359.04999999999995 Td (neighborhoods that matter for rare terms. We hypothesize that contrastive objectives built on cluster) Tj ET
+BT /F1 11 Tf 50 343.09999999999997 Td (structure align the representation space with function more directly, because metagenomic clusters) Tj ET
+BT /F1 11 Tf 50 327.15 Td (enrich for shared ecological and biochemical roles even without labels.) Tj ET
+BT /F2 13 Tf 50 299.2 Td (2. Method) Tj ET
+BT /F1 11 Tf 50 274.34999999999997 Td (ConFunc samples anchor sequences from clustered metagenomic contigs. Positives are sequences within) Tj ET
+BT /F1 11 Tf 50 258.4 Td (the same cluster at 50-90 percent identity; hard negatives come from different clusters matched on) Tj ET
+BT /F1 11 Tf 50 242.45 Td (length and amino-acid composition. The encoder is a 12-layer transformer with rotary embeddings,) Tj ET
+BT /F1 11 Tf 50 226.5 Td (trained with an InfoNCE loss at temperature 0.07 for 400k steps. For downstream prediction we attach) Tj ET
+BT /F1 11 Tf 50 210.55 Td (one linear head per GO term and fine-tune with focal loss to handle extreme label imbalance. We) Tj ET
+BT /F1 11 Tf 50 194.60000000000002 Td (compare against supervised-only training and against MLM pretraining on the same corpus and) Tj ET
+BT /F1 11 Tf 50 178.65000000000003 Td (architecture.) Tj ET
+BT /F2 13 Tf 50 150.70000000000005 Td (3. Experimental Setup) Tj ET
+BT /F1 11 Tf 50 125.85000000000005 Td (LowGO contains 214 rare GO terms with 20-200 annotations each, split by cluster to prevent leakage) Tj ET
+BT /F1 11 Tf 50 109.90000000000005 Td (between train and test. We report macro F1 and per-term AUPRC, averaging over five splits. A) Tj ET
+BT /F1 11 Tf 50 93.95000000000005 Td (calibration study varies the number of labeled examples per term from 5 to 200. All numbers in this) Tj ET
+BT /F1 11 Tf 50 78.00000000000004 Td (paper are fictional and intended only as demonstration data.) Tj ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 7 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Length 1936 >>
+stream
+BT /F2 13 Tf 50 760 Td (4. Results) Tj ET
+BT /F1 11 Tf 50 735.15 Td (With 20 labels per term, ConFunc achieves 0.52 macro F1 versus 0.38 supervised-only and 0.46 for MLM) Tj ET
+BT /F1 11 Tf 50 719.1999999999999 Td (pretraining. With 200 labels the gap narrows to 0.61 versus 0.57, consistent with the hypothesis that) Tj ET
+BT /F1 11 Tf 50 703.2499999999999 Td (contrastive structure matters most in the low-label regime. Per-term analysis shows the largest gains) Tj ET
+BT /F1 11 Tf 50 687.2999999999998 Td (on catalytic-activity terms and the smallest on broad localization terms, where sequence signals are) Tj ET
+BT /F1 11 Tf 50 671.3499999999998 Td (weak. Removing hard negatives reduces F1 by 0.04, and random instead of cluster-based positives) Tj ET
+BT /F1 11 Tf 50 655.3999999999997 Td (reduces it by 0.07.) Tj ET
+BT /F2 13 Tf 50 627.4499999999997 Td (5. Limitations) Tj ET
+BT /F1 11 Tf 50 602.5999999999997 Td (Cluster-based positives assume ecological co-occurrence implies functional similarity, which fails) Tj ET
+BT /F1 11 Tf 50 586.6499999999996 Td (for moonlighting proteins. The encoder context is limited to 1024 residues, truncating long) Tj ET
+BT /F1 11 Tf 50 570.6999999999996 Td (multi-domain proteins. Evaluation covers only molecular-function terms; biological-process prediction) Tj ET
+BT /F1 11 Tf 50 554.7499999999995 Td (remains untested. Because the study is fictional, none of the reported measurements correspond to) Tj ET
+BT /F1 11 Tf 50 538.7999999999995 Td (real experiments.) Tj ET
+BT /F2 13 Tf 50 510.84999999999945 Td (6. Conclusion) Tj ET
+BT /F1 11 Tf 50 485.99999999999943 Td (Contrastive pretraining over unlabeled sequence neighborhoods is a practical route to function) Tj ET
+BT /F1 11 Tf 50 470.04999999999944 Td (prediction for rare protein families. Combining neighborhood contrast with structure-aware negatives) Tj ET
+BT /F1 11 Tf 50 454.09999999999945 Td (is a promising next step.) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 7 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R] /Count 2 >>
+endobj
+8 0 obj
+<< /Type /Catalog /Pages 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000154 00000 n 
+0000004487 00000 n 
+0000004623 00000 n 
+0000006611 00000 n 
+0000006747 00000 n 
+0000006810 00000 n 
+trailer
+<< /Size 9 /Root 8 0 R >>
+startxref
+6859
+%%EOF
